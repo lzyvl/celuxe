@@ -113,6 +113,8 @@ section.block{padding-top:clamp(40px,6vw,72px);scroll-margin-top:76px}
 .card .body{display:grid;gap:8px;align-content:start;padding-top:16px}
 .card .tag{justify-self:start;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--cocoa);color:var(--cream);font-weight:400}
 .card .tag.ref{background:transparent;border:1px solid var(--gold);color:var(--gold-text)}
+.card .refnote{justify-self:start;display:inline-flex;align-items:center;gap:9px;font-family:var(--f-display);font-style:italic;font-size:.95rem;letter-spacing:.04em;color:var(--gold-text)}
+.card .refnote::before{content:'';width:18px;height:1px;background:var(--gold)}
 .card p{color:var(--mocha);font-size:.95rem}
 .card .meta{font-size:.78rem;letter-spacing:.08em;color:var(--gold-text);padding-top:8px;border-top:1px solid var(--line)}
 .card a.more{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text)}
@@ -595,7 +597,7 @@ var FEATURED = ['large','locs','small','slick'];
   function card(s,compact){
     var meta=(s.price?'From '+s.price:'Price on request')+' · '+(s.time?s.time:'Time confirmed at booking');
     var more=s.more?'<a class="more" href="#'+s.more[1]+'" data-go data-jump="'+s.more[2]+'">'+esc(s.more[0])+' →</a>':'';
-    var REFTAG='Reference · not Cee.Lux work';var tag='<span class="tag ref">'+REFTAG+'</span>'+(s.tag&&!/Reference/.test(s.tag)?' <span class="tag">'+esc(s.tag)+'</span>':'');
+    var isRef=s.k.indexOf('ref')===0;var REFTAG=isRef?'Reference · not Cee.Lux work':'Reference';var tag=(isRef?'<span class="tag ref">'+REFTAG+'</span>':'<span class="refnote">Reference</span>')+(s.tag&&!/Reference/.test(s.tag)?' <span class="tag">'+esc(s.tag)+'</span>':'');
     return '<article class="card'+(compact?' compact':'')+'"><button type="button" class="ph" data-zoom="'+s.k+'" data-t="'+esc(s.t)+'" data-c="'+REFTAG+'" aria-label="View '+esc(s.t)+' larger">'+
       '<img src="'+IMG[s.k]+'" alt="'+esc(s.t)+' reference photo" loading="lazy" decoding="async" style="object-position:'+(POS[s.k]||'50% 40%')+'"></button>'+
       '<div class="body">'+tag+'<h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p>'+(compact?'':'<div class="meta">'+(s.price||s.time||s.k.indexOf('ref')===0?'':'')+meta+'</div>')+more+'</div></article>';
